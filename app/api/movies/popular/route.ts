@@ -1,0 +1,16 @@
+import { type NextRequest, NextResponse } from "next/server"
+import { tmdbApi } from "@/lib/tmdb"
+
+export async function GET(request: NextRequest) {
+  try {
+    const searchParams = request.nextUrl.searchParams
+    const page = Number.parseInt(searchParams.get("page") || "1")
+
+    const response = await tmdbApi.getPopularMovies(page)
+
+    return NextResponse.json(response)
+  } catch (error) {
+    console.error("Error fetching popular movies:", error)
+    return NextResponse.json({ error: "Failed to fetch movies" }, { status: 500 })
+  }
+}
